@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learn JavaScript by Playing</title>
+  <style>
+    :root{
+      --bg: #0f1220;
+      --panel: #151a2f;
+      --text: #e9ecff;
+      --muted: #9aa3c7;
+      --brand: #6c8cff;
+      --accent: #26d9a5;
+      --warn: #ffb020;
+      --danger:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+
+      
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial;
+      background: radial-gradient(1200px 800px at 80% -20%, #1a2040 0%, #0f1220 40%, #0a0d18 100%);
+      color:var(--text);
+    }
+    .container{max-width:1100px; margin:40px auto; padding:0 18px}
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px}
+    h1{font-size:clamp(28px,4vw,42px); letter-spacing:.3px; margin:0}
+    .subtitle{color:var(--muted); margin-top:6px}
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap}
+    button, .chip{
+      background:linear-gradient(180deg, #1c2242, #141a33);
+      color:var(--text); border:1px solid rgba(255,255,255,.08);
+      padding:10px 14px; border-radius:12px; cursor:pointer; transition:.2s transform, .25s background, .25s opacity;
+      box-shadow: var(--shadow);
+    }
+    button:hover{transform: translateY(-1px)}
+    .grid{display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:18px}
+    .card{
+      position:relative;
+      background: linear-gradient(180deg, rgba(108,140,255,.08), rgba(38,217,165,.06));
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding:16px; box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card h3{margin:0 0 10px}
+    .card p{color:var(--muted); margin:0 0 12px}
+    .badge{position:absolute; top:12px; right:12px; font-size:12px; color:#cbd5ff; background:#1b2141; border:1px solid rgba(255,255,255,.08); padding:4px 8px; border-radius:999px}
+    .panel{background:var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:12px}
+    .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .input{padding:10px 12px; background:#0e1330; border:1px solid rgba(255,255,255,.09); color:var(--text); border-radius:10px}
+    .box{width:120px; height:120px; background:#ff6b6b; border-radius:14px; position:relative}
+    .small{font-size:12px; color:var(--muted)}
+    details{margin-top:10px}
+    summary{cursor:pointer; color:#cdd6ff}
+    code{white-space:pre-wrap; display:block; padding:10px; background:#0b0f24; border:1px solid rgba(255,255,255,.08); border-radius:12px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace; background:#0b0f24; padding:4px 8px; border-radius:8px; border:1px solid rgba(255,255,255,.12)}
+    .pill{padding:6px 10px; border-radius:999px; background:#102040; border:1px solid rgba(255,255,255,.08)}
+    footer{opacity:.8; color:var(--muted); text-align:center; margin:28px 0}
+    .spark{position:absolute; inset:0; pointer-events:none}
+    .spark span{position:absolute; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #fff, #89f7fe 60%, transparent 70%); opacity:.8; filter: blur(.5px); animation: float 6s linear infinite}
+    @keyframes float{ from{ transform: translateY(0) translateX(0) } to{ transform: translateY(-100px) translateX(40px) } }
+    .game{
+      position:relative; height:160px; background:#0b0f24; border:1px dashed rgba(255,255,255,.12); border-radius:14px; overflow:hidden
+    }
+    .ball{width:26px; height:26px; background:linear-gradient(180deg,#6c8cff,#26d9a5); border-radius:50%; position:absolute; left:10px; top:10px}
+    .score{position:absolute; right:10px; top:10px; opacity:.8}
+    .target{position:absolute; width:18px; height:18px; background:#ffd166; border-radius:50%}
+    .clock{font-size:28px; letter-spacing:1px}
+    .toast{position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#101738; color:#e9ecff; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); display:none}
+    .toggle{display:flex; align-items:center; gap:10px}
+    .toggle input{width:40px; height:22px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>JavaScript Playground</h1>
+        <div class="subtitle">Click, type, and play — learn JavaScript by doing 🔥</div>
+      </div>
+      <div class="toolbar">
+        <button id="btn-theme" title="Toggle theme">Toggle Theme</button>
+        <button id="btn-reset" title="Reset all demos">Reset Demos</button>
+      </div>
+    </header><div class="grid">
+  <!-- 1. Hello & Alert -->
+  <section class="card">
+    <span class="badge">Basics</span>
+    <h3>Click Me (Alert)</h3>
+    <p>JS can react to your clicks.</p>
+    <div class="row">
+      <button id="helloBtn">Say Hello</button>
+      <span class="pill">You’ll see a pop-up</span>
+    </div>
+    <details>
+      <summary>View code</summary>
+      <code>document.getElementById('helloBtn').addEventListener('click', () => {
+
+alert('Hello Munasif! 👋'); });</code> </details> </section>
+
+<!-- 2. Change Text/Color -->
+  <section class="card">
+    <span class="badge">DOM</span>
+    <h3>Change Text & Color</h3>
+    <p>Control HTML from JavaScript.</p>
+    <div class="panel" id="textPanel">Welcome to JS!</div>
+    <div class="row" style="margin-top:10px">
+      <button id="textChange">Change</button>
+      <button id="textReset">Reset</button>
+    </div>
+    <details>
+      <summary>View code</summary>
+      <code>const panel = document.getElementById('textPanel');
+
+textChange.onclick = () => { panel.textContent = 'Hello Munasif — JavaScript changed me!'; panel.style.background = '#0e1330'; panel.style.borderColor = '#26d9a5'; panel.style.color = '#26d9a5'; }; textReset.onclick = () => { panel.textContent = 'Welcome to JS!'; panel.removeAttribute('style'); };</code> </details> </section>
+
+<!-- 3. Color Picker Box -->
+  <section class="card">
+    <span class="badge">Styles</span>
+    <h3>Pick a Color</h3>
+    <p>Use inputs to style elements.</p>
+    <div class="row">
+      <input class="input" id="colorPicker" type="color" value="#ff6b6b" />
+      <button id="randomColor">Random</button>
+    </div>
+    <div class="box" id="colorBox" style="margin-top:10px"></div>
+    <details>
+      <summary>View code</summary>
+      <code>const colorBox = document.getElementById('colorBox');
+
+colorPicker.oninput = (e) => colorBox.style.background = e.target.value; randomColor.onclick = () => { const r = Math.floor(Math.random()*256); const g = Math.floor(Math.random()*256); const b = Math.floor(Math.random()*256); colorBox.style.background = rgb(${r},${g},${b}); };</code> </details> </section>
+
+<!-- 4. Live Mirror -->
+  <section class="card">
+    <span class="badge">Events</span>
+    <h3>Live Text Mirror</h3>
+    <p>Every keystroke can trigger logic.</p>
+    <input class="input" id="mirrorInput" placeholder="Type here..." />
+    <div class="panel" id="mirrorOut" style="margin-top:8px">…</div>
+    <div class="small" id="charCount">0 characters</div>
+    <details>
+      <summary>View code</summary>
+      <code>mirrorInput.addEventListener('input', () => {
+
+mirrorOut.textContent = mirrorInput.value || '…'; charCount.textContent = ${mirrorInput.value.length} characters; });</code> </details> </section>
+
+<!-- 5. Mini Game -->
+  <section class="card">
+    <span class="badge">Keyboard</span>
+    <h3>Move the Ball (Arrows)</h3>
+    <p>Use <span class="kbd">← ↑ → ↓</span> to collect the target.</p>
+    <div class="game" id="game">
+      <div class="ball" id="ball"></div>
+      <div class="target" id="target"></div>
+      <div class="score" id="score">Score: 0</div>
+    </div>
+    <details>
+      <summary>View code</summary>
+      <code>let pos = {x:10, y:10}, score=0;
+
+const speed = 10, game = document.getElementById('game'); const ball = document.getElementById('ball'); const target = document.getElementById('target'); const scoreEl = document.getElementById('score'); function randomTarget(){ const maxX = game.clientWidth-18, maxY = game.clientHeight-18; target.style.left = Math.floor(Math.random()*maxX)+"px"; target.style.top  = Math.floor(Math.random()*maxY)+"px"; } function render(){ ball.style.left = pos.x+"px"; ball.style.top = pos.y+"px"; } function hit(){ const b = ball.getBoundingClientRect(); const t = target.getBoundingClientRect(); if(!(b.right < t.left || b.left > t.right || b.bottom < t.top || b.top > t.bottom)){ score++; scoreEl.textContent = Score: ${score}; randomTarget(); toast('Nice!'); } } randomTarget(); render(); window.addEventListener('keydown', (e)=>{ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault(); if(e.key==='ArrowLeft') pos.x = Math.max(0, pos.x - speed); if(e.key==='ArrowRight') pos.x = Math.min(game.clientWidth-26, pos.x + speed); if(e.key==='ArrowUp') pos.y = Math.max(0, pos.y - speed); if(e.key==='ArrowDown') pos.y = Math.min(game.clientHeight-26, pos.y + speed); render(); hit(); });</code> </details> </section>
+
+<!-- 6. Timer/Stopwatch -->
+  <section class="card">
+    <span class="badge">Timers</span>
+    <h3>Stopwatch</h3>
+    <p>Start, pause, and reset time.</p>
+    <div class="clock" id="clock">00:00.0</div>
+    <div class="row" style="margin-top:8px">
+      <button id="start">Start</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+    <details>
+      <summary>View code</summary>
+      <code>let t=0, timer=null;
+
+function format(ms){ const s = Math.floor(ms/1000); const m = Math.floor(s/60); return ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}.${Math.floor((ms%1000)/100)} } start.onclick=()=>{ if(timer) return; const startAt = Date.now()-t; timer=setInterval(()=>{ t=Date.now()-startAt; clock.textContent = format(t); }, 50)} pause.onclick=()=>{ clearInterval(timer); timer=null } reset.onclick=()=>{ t=0; clock.textContent='00:00.0'; clearInterval(timer); timer=null }</code> </details> </section>
+
+<!-- 7. Calculator -->
+  <section class="card">
+    <span class="badge">Logic</span>
+    <h3>Tiny Calculator</h3>
+    <p>Evaluate expressions safely.</p>
+    <input class="input" id="expr" placeholder="e.g. (12+8)/5 * 3" />
+    <div class="panel" id="calcOut" style="margin-top:8px">Result: —</div>
+    <div class="row" style="margin-top:8px">
+      <button id="calc">Calculate</button>
+      <span class="small">Allowed: numbers + operators +-*/().</span>
+    </div>
+    <details>
+      <summary>View code</summary>
+      <code>calc.onclick = () => {
+
+const s = expr.value.trim(); if(!/^[-+*/()\d\s.]+$/.test(s)) return calcOut.textContent = 'Result: invalid!'; try{ const val = Function("use strict"; return (${s}))(); calcOut.textContent = 'Result: ' + val; } catch{ calcOut.textContent = 'Result: error!'; } };</code> </details> </section>
+
+<!-- 8. Random Quote -->
+  <section class="card">
+    <span class="badge">Arrays</span>
+    <h3>Random Quote</h3>
+    <p>Pick a random item from a list.</p>
+    <div class="panel" id="quoteBox">Click for motivation ✨</div>
+    <button id="quoteBtn" style="margin-top:8px">New Quote</button>
+    <details>
+      <summary>View code</summary>
+      <code>const quotes = [
+
+'Every line of code is a step forward. — Munasif's JS page', 'Small steps, big learning.', 'Break problems into tiny pieces.', 'You don't need to know everything to start.', 'Practice beats perfection.' ]; quoteBtn.onclick = () => { const q = quotes[Math.floor(Math.random()*quotes.length)]; quoteBox.textContent = q; toast('Quote updated'); };</code> </details> </section>
+
+<!-- 9. What is JS -->
+  <section class="card">
+    <span class="badge">Concept</span>
+    <h3>HTML vs CSS vs JS</h3>
+    <p>Understand who does what.</p>
+    <div class="panel">
+      <div class="row"><span class="pill">HTML</span> Structure (button exists)</div>
+      <div class="row"><span class="pill">CSS</span> Style (button looks good)</div>
+      <div class="row"><span class="pill">JS</span> Behavior (button works)</div>
+    </div>
+    <button id="demoBtn" style="margin-top:8px">Try the Button</button>
+    <div class="small">Hint: It counts your clicks.</div>
+    <div class="panel" id="demoOut" style="margin-top:8px">Clicks: 0</div>
+    <details>
+      <summary>View code</summary>
+      <code>let clicks=0;
+
+const out = document.getElementById('demoOut'); const demoBtn = document.getElementById('demoBtn');
+
+demoBtn.addEventListener('click', ()=>{ clicks++; out.textContent = 'Clicks: ' + clicks; });</code> </details> </section>
+
+</div>
+
+<footer>
+  Built with ♥ using plain HTML, CSS, and JavaScript. Explore the code under each demo.
+</footer>
+
+  </div>  <div class="spark" id="spark"></div>
+  <div class="toast" id="toast"></div>  <script>
+    // --- Toast helper ---
+    function toast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(t._id); t._id = setTimeout(()=> t.style.display='none', 1200);
+    }
+
+    // Theme toggle (dark <-> darker 😉)
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.onclick = () => {
+      const on = document.body.dataset.light === '1';
+      document.body.dataset.light = on ? '0' : '1';
+      if(!on){
+        document.documentElement.style.setProperty('--bg','#f6f7fb');
+        document.documentElement.style.setProperty('--panel','#ffffff');
+        document.documentElement.style.setProperty('--text','#0b0f24');
+        document.documentElement.style.setProperty('--muted','#495169');
+        document.body.style.background = '#f2f4ff';
+      } else {
+        document.documentElement.style = '';
+        document.body.style = '';
+      }
+    }
+
+    // Reset demos
+    document.getElementById('btn-reset').onclick = () => location.reload();
+
+    // 1. Alert
+    document.getElementById('helloBtn').addEventListener('click', () => alert('Hello Munasif! 👋'));
+
+    // 2. Change text/color
+    const textPanel = document.getElementById('textPanel');
+    document.getElementById('textChange').onclick = () => {
+      textPanel.textContent = 'Hello Munasif — JavaScript changed me!';
+      textPanel.style.background = '#0e1330';
+      textPanel.style.borderColor = '#26d9a5';
+      textPanel.style.color = '#26d9a5';
+    };
+    document.getElementById('textReset').onclick = () => { textPanel.textContent = 'Welcome to JS!'; textPanel.removeAttribute('style'); };
+
+    // 3. Color picker
+    const colorBox = document.getElementById('colorBox');
+    const colorPicker = document.getElementById('colorPicker');
+    const randomColor = document.getElementById('randomColor');
+    colorPicker.oninput = (e)=> colorBox.style.background = e.target.value;
+    randomColor.onclick = () => {
+      const r = Math.floor(Math.random()*256);
+      const g = Math.floor(Math.random()*256);
+      const b = Math.floor(Math.random()*256);
+      colorBox.style.background = `rgb(${r},${g},${b})`;
+    };
+
+    // 4. Live mirror
+    const mirrorInput = document.getElementById('mirrorInput');
+    const mirrorOut = document.getElementById('mirrorOut');
+    const charCount = document.getElementById('charCount');
+    mirrorInput.addEventListener('input', () => {
+      mirrorOut.textContent = mirrorInput.value || '…';
+      charCount.textContent = `${mirrorInput.value.length} characters`;
+    });
+
+    // 5. Mini game
+    let pos = {x:10, y:10}, score = 0;
+    const speed = 10;
+    const game = document.getElementById('game');
+    const ball = document.getElementById('ball');
+    const target = document.getElementById('target');
+    const scoreEl = document.getElementById('score');
+    function randomTarget(){
+      const maxX = game.clientWidth - 18;
+      const maxY = game.clientHeight - 18;
+      target.style.left = Math.floor(Math.random() * maxX) + 'px';
+      target.style.top = Math.floor(Math.random() * maxY) + 'px';
+    }
+    function render(){ ball.style.left = pos.x + 'px'; ball.style.top = pos.y + 'px'; }
+    function hit(){
+      const b = ball.getBoundingClientRect();
+      const t = target.getBoundingClientRect();
+      if(!(b.right < t.left || b.left > t.right || b.bottom < t.top || b.top > t.bottom)){
+        score++;
+        scoreEl.textContent = 'Score: ' + score;
+        randomTarget();
+        toast('Nice!');
+      }
+    }
+    randomTarget();
+    render();
+    window.addEventListener('keydown', (e)=>{
+      if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
+      if(e.key === 'ArrowLeft') pos.x = Math.max(0, pos.x - speed);
+      if(e.key === 'ArrowRight') pos.x = Math.min(game.clientWidth - 26, pos.x + speed);
+      if(e.key === 'ArrowUp') pos.y = Math.max(0, pos.y - speed);
+      if(e.key === 'ArrowDown') pos.y = Math.min(game.clientHeight - 26, pos.y + speed);
+      render();
+      hit();
+    });
+
+    // 6. Stopwatch
+    let t = 0, timer = null;
+    const clock = document.getElementById('clock');
+    const start = document.getElementById('start');
+    const pause = document.getElementById('pause');
+    const reset = document.getElementById('reset');
+    function format(ms){
+      const s = Math.floor(ms / 1000);
+      const m = Math.floor(s / 60);
+      return `${String(m).padStart(2,'0')}:${String(s % 60).padStart(2,'0')}.${Math.floor((ms % 1000) / 100)}`;
+    }
+    start.onclick = () => {
+      if(timer) return;
+      const startAt = Date.now() - t;
+      timer = setInterval(()=>{ t = Date.now() - startAt; clock.textContent = format(t); }, 50);
+    };
+    pause.onclick = () => { clearInterval(timer); timer = null; };
+    reset.onclick = () => { t = 0; clock.textContent = '00:00.0'; clearInterval(timer); timer = null; };
+
+    // 7. Calculator
+    const expr = document.getElementById('expr');
+    const calc = document.getElementById('calc');
+    const calcOut = document.getElementById('calcOut');
+    calc.onclick = () => {
+      const s = expr.value.trim();
+      if(!/^[-+*/()\d\s.]+$/.test(s)) return calcOut.textContent = 'Result: invalid!';
+      try {
+        const val = Function('"use strict"; return (' + s + ')')();
+        calcOut.textContent = 'Result: ' + val;
+      } catch {
+        calcOut.textContent = 'Result: error!';
+      }
+    };
+
+    // 8. Random quotes
+    const quotes = [
+      'Every line of code is a step forward. — Munasif\'s JS page',
+      'Small steps, big learning.',
+      'Break problems into tiny pieces.',
+      'You don\'t need to know everything to start.',
+      'Practice beats perfection.'
+    ];
+    const quoteBtn = document.getElementById('quoteBtn');
+    const quoteBox = document.getElementById('quoteBox');
+    quoteBtn.onclick = () => {
+      const q = quotes[Math.floor(Math.random() * quotes.length)];
+      quoteBox.textContent = q;
+      toast('Quote updated');
+    };
+
+    // 9. Concept demo clicks
+    let clicks = 0;
+    const out = document.getElementById('demoOut');
+    document.getElementById('demoBtn').addEventListener('click', ()=>{ clicks++; out.textContent = 'Clicks: ' + clicks; });
+
+    // Sparkles background
+    const spark = document.getElementById('spark');
+    for(let i=0;i<28;i++){
+      const s = document.createElement('span');
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*100 + '%';
+      s.style.animationDelay = (Math.random()*6) + 's';
+      s.style.opacity = .2 + Math.random() * .5;
+      spark.appendChild(s);
+    }
+  </script></body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Logic Lab</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #3a6186, #89253e);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .section {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 500px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffcc00;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #ffaa00;
+    }
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .card {
+      width: 80px;
+      height: 100px;
+      background: #fff;
+      color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      border-radius: 8px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 JavaScript Logic Lab 🎮</h1>
+
+  <!-- Number Guessing -->
+  <div class="section">
+    <h2>1️⃣ Number Guessing Game</h2>
+    <p>Guess a number between 1 and 10</p>
+    <input type="number" id="guessInput" min="1" max="10">
+    <button onclick="checkGuess()">Guess</button>
+    <p id="guessResult"></p>
+  </div>
+
+  <!-- Math Quiz -->
+  <div class="section">
+    <h2>2️⃣ Math Quiz</h2>
+    <p id="quizQ"></p>
+    <input type="number" id="quizAns">
+    <button onclick="checkQuiz()">Submit</button>
+    <p id="quizResult"></p>
+  </div>
+
+  <!-- Pattern Generator -->
+  <div class="section">
+    <h2>3️⃣ Star Pattern Generator</h2>
+    <p>Enter a number to generate pattern:</p>
+    <input type="number" id="patternNum" min="1" max="10">
+    <button onclick="makePattern()">Generate</button>
+    <pre id="patternOut"></pre>
+  </div>
+
+  <!-- Memory Game -->
+  <div class="section">
+    <h2>4️⃣ Mini Memory Game</h2>
+    <p>Click to match the hidden cards!</p>
+    <div class="cards">
+      <div class="card" onclick="flipCard(this)">❓</div>
+      <div class="card" onclick="flipCard(this)">❓</div>
+    </div>
+    <p id="memoryResult"></p>
+  </div>
+
+  <script>
+    // Number Guessing
+    let secret = Math.floor(Math.random()*10)+1;
+    function checkGuess(){
+      let guess = document.getElementById("guessInput").value;
+      let result = document.getElementById("guessResult");
+      if(guess == secret){
+        result.innerHTML = "🎉 Correct! You guessed it!";
+        secret = Math.floor(Math.random()*10)+1; // reset
+      } else {
+        result.innerHTML = "❌ Wrong, try again!";
+      }
+    }
+
+    // Math Quiz
+    let n1 = Math.floor(Math.random()*10);
+    let n2 = Math.floor(Math.random()*10);
+    document.getElementById("quizQ").innerText = `What is ${n1} + ${n2}?`;
+    function checkQuiz(){
+      let ans = document.getElementById("quizAns").value;
+      let res = document.getElementById("quizResult");
+      if(ans == n1+n2){
+        res.innerHTML = "✅ Correct!";
+      } else {
+        res.innerHTML = "❌ Wrong. Try again!";
+      }
+    }
+
+    // Pattern Generator
+    function makePattern(){
+      let n = document.getElementById("patternNum").value;
+      let out = "";
+      for(let i=1; i<=n; i++){
+        out += "* ".repeat(i) + "\n";
+      }
+      document.getElementById("patternOut").innerText = out;
+    }
+
+    // Memory Game
+    let flipped = 0;
+    function flipCard(card){
+      if(flipped == 0){
+        card.innerText = "⭐";
+        flipped = card;
+      } else {
+        card.innerText = "⭐";
+        if(flipped !== card){
+          document.getElementById("memoryResult").innerText = "🎉 Match Found!";
+        }
+        flipped = 0;
+      }
+    }
+  </script>
+</body>
+</html>
